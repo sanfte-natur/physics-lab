@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const token = localStorage.getItem('token');
 
                 try {
-                    const response = await fetch('http://localhost:3000/api/results', {
+                    const response = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/results', {
                         method: 'POST',
                         headers: { 
                             'Content-Type': 'application/json',

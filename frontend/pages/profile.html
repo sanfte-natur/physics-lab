@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab — Профиль</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    
+    <style>
+        .logo { font-size: 32px !important; }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            font-family: var(--font-typewriter);
+        }
+
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-typewriter);
+        }
+        .input-group input[type="text"],
+        .input-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-typewriter);
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus,
+        .input-group textarea:focus { border-color: var(--accent-color); }
+
+        .file-upload-wrapper {
+            display: block;
+            width: 100%;
+            border: 2px dashed #999;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.02);
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        .file-upload-wrapper:hover {
+            border-color: var(--accent-color);
+            background: rgba(255, 51, 0, 0.05);
+        }
+        .file-upload-wrapper input[type="file"] {
+            display: none;
+        }
+        .file-upload-label {
+            font-family: var(--font-typewriter);
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .file-upload-label::before {
+            content: '📷';
+            font-size: 24px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="index.html" class="logo">PHYSICS LAB</a>
+        <nav class="nav-links" id="mainNav">
+            <a href="index.html">Главная</a>
+            <a href="lab.html">Каталог</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+        <a href="profile.html" class="user-panel">
+            <span class="user-status">[ ONLINE ]</span>
+            <span class="user-name" id="headerName">@chaos_cat</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="profile-main">
+            <div class="profile-left">
+                <div class="profile-avatar-large" id="avatarContainer"></div>
+                <div>
+                    <h1 class="profile-name-big" id="profileName">@chaos_cat</h1>
+                    <div class="profile-id">[ ID: 4892-ALPHA / LEVEL: 12 ]</div>
+                </div>
+            </div>
+
+            <div class="profile-right">
+                <p class="profile-bio-text" id="profileBio">
+                    Исследователь физических процессов. Специализация: механика и оптика. 
+                    Провожу виртуальные эксперименты и сохраняю результаты.
+                </p>
+
+                <div class="profile-stats-grid">
+                    <div class="stat-block">
+                        <span>Всего опытов</span>
+                        <strong>6</strong>
+                    </div>
+                    <div class="stat-block">
+                        <span>Пройдено</span>
+                        <strong class="accent" id="statPassed">0</strong>
+                    </div>
+                    <div class="stat-block">
+                        <span>Сохранено</span>
+                        <strong id="statSaved">0</strong>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn" id="editProfileBtn">Редактировать профиль</button>
+                    <button class="btn btn-logout" id="logoutBtn">Выйти</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2>[ АРХИВ СИМУЛЯЦИЙ ]</h2>
+                <div class="history-count" id="archiveCount">0 записей</div>
+            </div>
+            
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Эксперимент</th>
+                        <th>Параметры</th>
+                        <th>Результат</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>© 2026 PHYSICS LAB</div>
+        <div>USER PROFILE / DATA SAVED</div>
+        <div>LOCAL TIME: 22:00</div>
+    </footer>
+
+  
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2 style="font-family: var(--font-typewriter); font-size: 1.8rem; margin-bottom: 2rem; text-transform: uppercase;">Редактирование</h2>
+            
+            <form id="editForm">
+                <label class="file-upload-wrapper" for="avatarInput">
+                    <div class="file-upload-label">
+                        <span>Нажмите, чтобы загрузить фото</span>
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*">
+                </label>
+
+                <div class="input-group">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="inputName" placeholder="@chaos_cat">
+                </div>
+                <div class="input-group">
+                    <label>О себе</label>
+                    <textarea id="inputBio" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">СОХРАНИТЬ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('currentUser');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            let userData = { username: '@chaos_cat', bio: 'Исследователь физических процессов...', avatar: null };
+            try {
+                const parsed = JSON.parse(user);
+                if (parsed.username) userData.username = parsed.username;
+                if (parsed.bio) userData.bio = parsed.bio;
+                if (parsed.avatar) userData.avatar = parsed.avatar;
+                
+                if (parsed.role === 'admin') {
+                    const nav = document.getElementById('mainNav');
+                    const adminLink = document.createElement('a');
+                    adminLink.href = 'admin.html';
+                    adminLink.innerText = 'АДМИН-ПАНЕЛЬ';
+                    adminLink.style.color = 'var(--accent-color)';
+                    nav.appendChild(adminLink);
+                }
+            } catch(e) {}
+
+            function updateUI() {
+                document.getElementById('profileName').innerText = userData.username;
+                document.getElementById('headerName').innerText = userData.username;
+                document.getElementById('profileBio').innerText = userData.bio;
+
+                const avatarContainer = document.getElementById('avatarContainer');
+                if (userData.avatar) {
+                    avatarContainer.innerHTML = `<img src="${userData.avatar}" style="width:100%; height:100%; object-fit:cover;">`;
+                } else {
+                    avatarContainer.innerHTML = `<div style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; font-size: 80px; color: #999; font-family: var(--font-serif);">@</div>`;
+                }
+            }
+            updateUI();
+
+       
+            async function loadArchive() {
+                const token = localStorage.getItem('token');
+                try {
+                    const response = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/results/me', {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+                    
+                    if (response.ok) {
+                        const archive = await response.json();
+                        
+                        document.getElementById('statSaved').innerText = archive.length;
+                        const passedIds = new Set(archive.map(item => item.experiment_id));
+                        document.getElementById('statPassed').innerText = passedIds.size;
+
+                        const tbody = document.getElementById('historyBody');
+                        tbody.innerHTML = '';
+                        
+                        if (archive.length === 0) {
+                            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #999; padding: 2rem;">[ АРХИВ ПУСТ ]</td></tr>`;
+                        } else {
+                            archive.forEach(record => {
+                                let paramsText = Object.entries(record.params).map(([k, v]) => `${k}: ${v}`).join(', ');
+                                let resultsText = Object.entries(record.result_data).map(([k, v]) => `${k}: ${v}`).join(', ');
+                                
+                                const date = new Date(record.created_at);
+                                const dateStr = date.toLocaleDateString('ru-RU') + ' ' + date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+
+                                tbody.innerHTML += `
+                                    <tr>
+                                        <td>${dateStr}</td>
+                                        <td class="exp-title">${record.title}</td>
+                                        <td class="exp-params">${paramsText}</td>
+                                        <td class="exp-result">${resultsText}</td>
+                                        <td><a href="experiment.html?id=${record.experiment_id}" class="btn-view">Открыть →</a></td>
+                                    </tr>
+                                `;
+                            });
+                        }
+                        
+                        document.getElementById('archiveCount').innerText = archive.length + ' записей';
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки архива:', error);
+                }
+            }
+            
+            loadArchive();
+
+            const modal = document.getElementById('editModal');
+            const editBtn = document.getElementById('editProfileBtn');
+            const closeBtn = document.getElementById('closeModal');
+            const editForm = document.getElementById('editForm');
+            const avatarInput = document.getElementById('avatarInput');
+            let newAvatarBase64 = null;
+
+            editBtn.addEventListener('click', () => {
+                document.getElementById('inputName').value = userData.username;
+                document.getElementById('inputBio').value = userData.bio;
+                newAvatarBase64 = null;
+                modal.classList.add('active');
+            });
+
+            closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+            avatarInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) { newAvatarBase64 = event.target.result; };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            editForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                userData.username = document.getElementById('inputName').value;
+                userData.bio = document.getElementById('inputBio').value;
+                if (newAvatarBase64) userData.avatar = newAvatarBase64;
+                
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                updateUI();
+                modal.classList.remove('active');
+                alert('Профиль обновлён!');
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (confirm('Выйти из аккаунта?')) {
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('token');
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

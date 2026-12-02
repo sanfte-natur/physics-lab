@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab — Каталог опытов</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/lab.css">
+    <style>
+        .logo { font-size: 32px !important; }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="index.html" class="logo">PHYSICS LAB</a>
+        <nav class="nav-links" id="mainNav">
+            <a href="index.html">Главная</a>
+            <a href="lab.html" class="active">Каталог</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+        <a href="profile.html" class="user-panel">
+            <span class="user-status">[ ONLINE ]</span>
+            <span class="user-name" id="headerName">@chaos_cat</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="catalog-header">
+            <h1>EXPERIMENTS.</h1>
+            <div class="catalog-meta">
+                <p>TOTAL: 6</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">0 / 6 ПРОЙДЕНО</p>
+            </div>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active">Все</button>
+            <button class="filter-btn">Механика</button>
+            <button class="filter-btn">Электричество</button>
+            <button class="filter-btn">Оптика</button>
+        </section>
+
+        <section class="experiment-grid" id="experimentGrid">
+            <p style="padding: 2rem; grid-column: 1 / -1;">Загрузка опытов...</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>© 2026 PHYSICS LAB</div>
+        <div>SELECT AN EXPERIMENT TO BEGIN</div>
+        <div>LOCAL TIME: 22:00</div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    if (userData.username) {
+                        document.getElementById('headerName').innerText = userData.username;
+                    }
+                    if (userData.role === 'admin') {
+                        const nav = document.getElementById('mainNav');
+                        const adminLink = document.createElement('a');
+                        adminLink.href = 'admin.html';
+                        adminLink.innerText = 'АДМИН-ПАНЕЛЬ';
+                        adminLink.style.color = 'var(--accent-color)';
+                        nav.appendChild(adminLink);
+                    }
+                } catch(e) {}
+            }
+
+            const grid = document.getElementById('experimentGrid');
+            try {
+                const response = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/experiments');
+                const experiments = await response.json();
+                
+                grid.innerHTML = ''; 
+                
+                experiments.forEach((exp) => {
+                    const isPassed = localStorage.getItem(`exp_${exp.id}_passed`) === 'true';
+                    const statusText = isPassed ? '✓ ПРОЙДЕНО' : 'Доступен';
+                    const statusColor = isPassed ? '#10b981' : 'inherit';
+                    const stars = '★'.repeat(exp.difficulty) + '☆'.repeat(3 - exp.difficulty);
+                    const expNumber = String(exp.id).padStart(2, '0');
+
+                    grid.innerHTML += `
+                        <a href="experiment.html?id=${exp.id}" class="experiment-card" data-id="${exp.id}">
+                            <div class="card-bg-number">${expNumber}</div>
+                            <div class="card-top">
+                                <span class="exp-category">${exp.category}</span>
+                                <span class="exp-status" style="color: ${statusColor};">${statusText}</span>
+                            </div>
+                            <h2 class="exp-name">${exp.title}</h2>
+                            <div class="card-bottom">
+                                <span class="exp-difficulty">Сложность: <span>${stars}</span></span>
+                                <span class="card-start-btn">ЗАПУСТИТЬ →</span>
+                            </div>
+                        </a>
+                    `;
+                });
+
+                updateProgress(experiments.length);
+
+            } catch (error) {
+                console.error(error);
+                grid.innerHTML = '<p style="padding: 2rem; grid-column: 1 / -1; color: red;">Ошибка загрузки опытов. Убедитесь, что сервер запущен (npm start).</p>';
+            }
+
+            function updateProgress(total) {
+                let passedCount = 0;
+                for (let i = 1; i <= total; i++) {
+                    if (localStorage.getItem(`exp_${i}_passed`) === 'true') passedCount++;
+                }
+                const progressBar = document.getElementById('progressBar');
+                const progressText = document.getElementById('progressText');
+                
+                if (progressBar && progressText) {
+                    const percent = total > 0 ? (passedCount / total) * 100 : 0;
+                    progressBar.style.width = percent + '%';
+                    progressText.innerText = `${passedCount} / ${total} ПРОЙДЕНО`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
