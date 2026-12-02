@@ -9,10 +9,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-    origin: 'https://funny-salmiakki-16tca6.netlify.app',
+    origin: true,
     credentials: true
 }));
-app.use(express.json({ limit: '5mb' }));
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
