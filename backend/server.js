@@ -8,7 +8,10 @@ const jwt = require('jsonwebtoken');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+    origin: 'https://funny-salmiakki-16tca6.netlify.app',
+    credentials: true
+}));
 app.use(express.json({ limit: '5mb' }));
 
 const pool = new Pool({
