@@ -107,7 +107,7 @@
         async function loadAdminData() {
             try {
                 // Получаем статистику
-                const statsRes = await fetch('http://localhost:3000/api/admin/stats', {
+                const statsRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/admin/stats', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (statsRes.ok) {
@@ -118,7 +118,7 @@
                 }
 
                 // Получаем пользователей
-                const usersRes = await fetch('http://localhost:3000/api/admin/users', {
+                const usersRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/admin/users', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 const users = await usersRes.json();
@@ -140,7 +140,7 @@
                 });
 
                 // Получаем опыты
-                const expRes = await fetch('http://localhost:3000/api/experiments');
+                const expRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/experiments');
                 const exps = await expRes.json();
                 const expTbody = document.getElementById('expTableBody');
                 expTbody.innerHTML = '';
@@ -169,7 +169,7 @@
         window.deleteUser = async function(id) {
             if (confirm('Удалить пользователя?')) {
                 try {
-                    await fetch(`http://localhost:3000/api/admin/users/${id}`, {
+                    await fetch(`https://physics-lab-production-0ca095a5.up.railway.app/api/admin/users/${id}`, {
                         method: 'DELETE',
                         headers: { 'Authorization': 'Bearer ' + token }
                     });
