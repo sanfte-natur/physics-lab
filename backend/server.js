@@ -12,13 +12,9 @@ app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 
 const pool = new Pool({
-    host: process.env.DB_HOST || 'localhost',
-    port: Number(process.env.DB_PORT) || 5432,
-    user: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME || 'physics_lab',
+    connectionString: process.env.DATABASE_URL,
+    ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
-
 
 function auth(req, res, next) {
     const header = req.headers.authorization || '';
@@ -38,7 +34,6 @@ function adminOnly(req, res, next) {
     }
     next();
 }
-
 
 app.post('/api/auth/register', async (req, res) => {
     try {
@@ -83,7 +78,6 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
-
 app.get('/api/experiments', async (req, res) => {
     try {
         const r = await pool.query('SELECT * FROM experiments ORDER BY id');
@@ -92,7 +86,6 @@ app.get('/api/experiments', async (req, res) => {
         res.status(500).json({ error: e.message });
     }
 });
-
 
 app.post('/api/results', auth, async (req, res) => {
     try {
@@ -162,7 +155,6 @@ app.delete('/api/admin/users/:id', auth, adminOnly, async (req, res) => {
     }
 });
 
-
 app.get('/api/health', async (req, res) => {
     try {
         const r = await pool.query('SELECT NOW() AS now');
@@ -174,12 +166,11 @@ app.get('/api/health', async (req, res) => {
 
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 
-
 pool.query('SELECT NOW()')
     .then(() => {
         console.log('PostgreSQL connected');
-        app.listen(PORT, () => {
-            console.log(`Server: http://localhost:${PORT}`);
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Server: http://0.0.0.0:${PORT}`);
         });
     })
     .catch((err) => {
