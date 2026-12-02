@@ -1,0 +1,204 @@
+/* --- ОБЩИЙ КОНТЕЙНЕР --- */
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 2; /* Поверх формул */
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 3rem;
+}
+
+.admin-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.admin-header .admin-status {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- СТАТИСТИКА --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.stat-card {
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+}
+
+.stat-card span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.stat-card strong {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    line-height: 1;
+}
+
+/* --- ТАБЛИЦЫ --- */
+.admin-section {
+    margin-bottom: 4rem;
+}
+
+.admin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.admin-section h2 {
+    font-family: var(--font-typewriter);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* Кнопка добавления */
+.btn-add {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background: var(--text-color);
+    color: var(--bg-color);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+/* Таблица */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    color: #666;
+    text-transform: uppercase;
+    font-weight: normal;
+}
+
+.admin-table td {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    vertical-align: middle;
+}
+
+.admin-table tr:hover {
+    background: rgba(0,0,0,0.02);
+}
+
+/* Бейдж роли */
+.role-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #666;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #666;
+}
+
+.role-badge.admin {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Кнопки действий */
+.action-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #d90000;
+    padding: 0;
+    margin-right: 1rem;
+}
+
+.action-btn:hover {
+    text-decoration: underline;
+}
+
+.action-btn.edit {
+    color: #0066cc;
+}
+
+/* Модальное окно для добавления */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.8);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-content {
+    background: var(--bg-color);
+    border: 2px solid var(--border-color);
+    padding: 3rem;
+    width: 90%; max-width: 500px;
+    position: relative;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+}
+
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; font-size: 11px; text-transform: uppercase; color: #666; margin-bottom: 0.5rem; font-family: var(--font-typewriter); }
+.input-group input, .input-group textarea, .input-group select {
+    width: 100%; padding: 1rem; background: transparent;
+    border: 1px solid var(--border-color); font-family: var(--font-typewriter);
+    font-size: 14px; outline: none;
+}
+.input-group input:focus, .input-group textarea:focus { border-color: var(--accent-color); }
+
+@media (max-width: 900px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .admin-table { display: block; overflow-x: auto; }
+    .admin-container { padding: 2rem 1.5rem; }
+}

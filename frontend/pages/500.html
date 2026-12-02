@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 — Внутренняя ошибка</title>
+    <link rel="stylesheet" href="../css/error.css">
+    
+    <style>
+        /* ==================== GLOBAL CSS (ВНУТРИ HTML) ==================== */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700&family=Special+Elite&display=swap');
+
+        :root {
+            --bg-color: #f2f2f2;
+            --text-color: #111111;
+            --accent-color: #ff3300;
+            --border-color: #111111;
+            --font-serif: 'Playfair Display', serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-typewriter: 'Special Elite', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 25px 25px;
+            position: relative;
+        }
+
+        a { color: inherit; text-decoration: none; cursor: pointer; }
+
+        .formula-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; overflow: hidden; }
+        .formula { position: absolute; font-family: var(--font-serif); font-style: italic; color: rgba(0, 0, 0, 0.08); white-space: nowrap; }
+
+        main, header, footer, section { position: relative; z-index: 2; }
+    </style>
+</head>
+<body>
+    <div class="formula-bg">
+        <div class="formula" style="font-size: 60px; top: 10%; left: 5%;">E = mc²</div>
+        <div class="formula" style="font-size: 80px; top: 30%; left: 80%;">F = ma</div>
+        <div class="formula" style="font-size: 50px; top: 60%; left: 10%;">T = 2π√(L/g)</div>
+        <div class="formula" style="font-size: 70px; top: 80%; left: 70%;">PV = nRT</div>
+        <div class="formula" style="font-size: 40px; top: 15%; left: 50%;">E = hν</div>
+        <div class="formula" style="font-size: 65px; top: 70%; left: 40%;">v = λf</div>
+    </div>
+
+    <div class="error-page">
+        <div class="error-decor decor-top-left">[ ERROR_500 ]</div>
+        <div class="error-decor decor-bottom-right">[ SERVER_CRASH ]</div>
+
+        <div class="error-code">5<span>0</span>0</div>
+        <h1 class="error-title">Внутренняя ошибка сервера</h1>
+        <p class="error-desc">
+            Что-то пошло не так на стороне сервера. 
+            Наши инженеры уже работают над решением проблемы. Попробуйте позже.
+        </p>
+        <a href="index.html" class="error-btn">← ВЕРНУТЬСЯ НА ГЛАВНУЮ</a>
+    </div>
+</body>
+</html> 

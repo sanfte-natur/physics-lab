@@ -1,0 +1,383 @@
+/* --- ШАПКА --- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    background: var(--bg-color);
+    position: relative;
+    z-index: 10;
+}
+
+.logo { font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+.meta { display: flex; gap: 2rem; color: #666; }
+
+/* --- ГЛАВНЫЙ ЗАГОЛОВОК С ГРАФИКОМ --- */
+.hero-title {
+    padding: 6rem 2rem 4rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    flex: 1;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(4rem, 10vw, 10rem);
+    line-height: 0.85;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+}
+
+.hero-text .accent { font-style: italic; color: var(--accent-color); }
+
+.subtitle {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    margin-top: 2rem;
+    max-width: 400px;
+    text-transform: uppercase;
+}
+
+/* --- ГРАФИК СПРАВА --- */
+.hero-graph {
+    width: 40%;
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.hero-graph svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Анимация рисования линии */
+.graph-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 3s linear infinite alternate;
+}
+
+@keyframes drawLine {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+}
+
+.graph-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #666;
+    text-align: right;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* --- СЕТКА --- */
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr 1fr;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 70vh;
+}
+
+/* Левый блок */
+.grid-text.left {
+    padding: 2rem;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    font-size: 12px;
+    text-transform: uppercase;
+    background: var(--bg-color);
+}
+
+.hud-box {
+    border: 1px solid var(--text-color);
+    padding: 1rem;
+    background: var(--bg-color);
+}
+
+.hud-title {
+    font-weight: bold;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--text-color);
+    padding-bottom: 0.5rem;
+}
+
+.hud-list { list-style: none; font-size: 10px; line-height: 1.8; }
+.small-note { font-size: 10px; color: #666; line-height: 1.4; }
+
+/* --- ЦЕНТРАЛЬНЫЙ БЛОК --- */
+.hud-container {
+    position: relative;
+    background: #e0e0e0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.5);
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+    z-index: 0;
+}
+
+/* --- АНИМАЦИЯ ФОНОВОЙ ВОЛНЫ --- */
+.animated-wave-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.animated-wave {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 200%;
+    height: 200px;
+    transform: translateY(-50%);
+    animation: waveMove 10s linear infinite;
+}
+
+@keyframes waveMove {
+    0% { transform: translateY(-50%) translateX(0); }
+    100% { transform: translateY(-50%) translateX(-50%); }
+}
+
+/* Схема маятника */
+.physics-svg {
+    width: 90%;
+    height: 90%;
+    max-width: 600px;
+    z-index: 1;
+}
+
+/* Анимация маятников */
+.pendulum-1, .pendulum-2, .pendulum-3 {
+    transform-origin: var(--origin-x) 50px;
+    animation: swing 2.5s ease-in-out infinite alternate;
+}
+.pendulum-1 { --origin-x: 200px; animation-delay: 0s; }
+.pendulum-2 { --origin-x: 300px; animation-delay: 0.1s; }
+.pendulum-3 { --origin-x: 400px; animation-delay: 0.2s; }
+
+@keyframes swing {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(15deg); }
+}
+
+/* HUD элементы */
+.hud-line { position: absolute; background: var(--text-color); opacity: 0.8; z-index: 2; }
+.line-1 { width: 15%; height: 1px; top: 30%; left: 10%; transform: rotate(15deg); }
+.line-2 { width: 20%; height: 1px; bottom: 40%; right: 10%; transform: rotate(-20deg); }
+
+.hud-point { position: absolute; width: 6px; height: 6px; background: var(--accent-color); border-radius: 50%; z-index: 2; }
+.point-1 { top: 29%; left: 25%; }
+.point-2 { bottom: 39%; right: 30%; }
+
+.hud-label {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    background: var(--bg-color);
+    padding: 2px 5px;
+    border: 1px solid var(--text-color);
+    max-width: 150px;
+    z-index: 2;
+}
+.label-1 { top: 26%; left: 2%; }
+.label-2 { bottom: 35%; right: 2%; text-align: right; }
+
+.hud-data-box {
+    position: absolute;
+    background: var(--bg-color);
+    border: 1px solid var(--text-color);
+    padding: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    max-width: 200px;
+    z-index: 3;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+}
+.top-right { top: 2rem; right: 2rem; }
+.bottom-right { bottom: 2rem; right: 2rem; }
+
+.data-header {
+    font-weight: bold;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--text-color);
+    padding-bottom: 2px;
+}
+.data-row { margin-bottom: 3px; display: flex; justify-content: space-between; }
+.accent { color: var(--accent-color); font-weight: bold; }
+
+.barcode {
+    font-family: 'Courier New', monospace;
+    letter-spacing: -2px;
+    font-size: 16px;
+    margin-top: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.mini-text { font-size: 8px; line-height: 1.2; margin-bottom: 5px; color: #555; }
+.tags { display: flex; gap: 5px; font-size: 8px; flex-wrap: wrap; }
+.tags span { border: 1px solid var(--text-color); padding: 1px 3px; }
+
+.image-caption {
+    position: absolute;
+    bottom: 1rem; left: 1rem; right: 1rem;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+    z-index: 2;
+}
+
+/* --- ПРАВЫЙ БЛОК --- */
+.grid-data.right {
+    padding: 2rem;
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--dark-panel);
+    color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Вертикальная бегущая строка на фоне */
+.grid-data.right::before {
+    content: 'DATA STREAM / SIMULATION ACTIVE / DATA STREAM / SIMULATION ACTIVE / DATA STREAM / SIMULATION ACTIVE / ';
+    position: absolute;
+    top: 0; left: 10px;
+    height: 100%;
+    width: 20px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.05);
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    animation: scrollText 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scrollText {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+.data-box {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    position: relative;
+    z-index: 2;
+    transition: border-color 0.3s;
+}
+.data-box:hover { border-color: var(--accent-color); }
+
+.data-box span { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.data-box strong { font-size: 32px; font-family: var(--font-serif); color: var(--accent-color); line-height: 1; }
+
+/* Кнопка в темной панели */
+.grid-data.right .btn {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+    font-size: 14px;
+    padding: 1.2rem;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    margin-top: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.grid-data.right .btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--dark-panel);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 51, 0, 0.4);
+}
+
+/* --- МАНИФЕСТ --- */
+.manifesto {
+    padding: 6rem 2rem;
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.manifesto h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    flex: 1;
+    font-weight: 400;
+}
+
+.manifesto-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 400px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 2rem;
+    color: #444;
+}
+
+/* --- ПОДВАЛ --- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem;
+    border-top: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    background: var(--bg-color);
+}
+
+@media (max-width: 900px) {
+    .editorial-grid { grid-template-columns: 1fr; }
+    .grid-text.left { border-right: none; border-bottom: 1px solid var(--border-color); }
+    .grid-data.right { border-left: none; border-top: 1px solid var(--border-color); }
+    .manifesto { flex-direction: column; gap: 2rem; padding: 3rem 1.5rem; }
+    .hero-title { flex-direction: column; align-items: flex-start; padding: 3rem 1.5rem; }
+    .hero-graph { width: 100%; margin-top: 2rem; }
+    .hud-data-box { display: none; }
+    .hud-label { display: none; }
+}

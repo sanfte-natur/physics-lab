@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab — Симуляция</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/experiment.css">
+</head>
+<body>
+
+    <!-- Экран загрузки -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">ИНИЦИАЛИЗАЦИЯ СИМУЛЯЦИИ...</div>
+        </div>
+    </div>
+
+    <header class="top-bar">
+        <a href="index.html" class="logo">PHYSICS LAB®</a>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="lab.html" class="active">Каталог</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+        <a href="profile.html" class="user-panel">
+            <span class="user-status">[ ONLINE ]</span>
+            <span class="user-name">@chaos_cat</span>
+        </a>
+    </header>
+
+    <main class="experiment-page">
+        <a href="lab.html" class="back-btn">← НАЗАД В КАТАЛОГ</a>
+
+        <div class="experiment-header">
+            <h1 id="expTitle">Загрузка...</h1>
+            <div class="exp-meta">[ LIVE SIMULATION ]</div>
+        </div>
+
+        <div class="experiment-layout">
+            <aside class="control-panel">
+                <h2>ПАРАМЕТРЫ</h2>
+                <div id="controlsContainer"></div>
+                <button class="btn" id="startBtn" style="width: 100%;">ЗАПУСТИТЬ</button>
+            </aside>
+
+            <div class="simulation-area">
+                <canvas id="simCanvas" style="width: 100%; height: 100%;"></canvas>
+            </div>
+
+            <aside class="results-panel">
+                <h2>РЕЗУЛЬТАТЫ</h2>
+                <div id="resultsContainer"></div>
+                <button class="btn" id="saveBtn" style="width: 100%; margin-top: 2rem;">СОХРАНИТЬ В АРХИВ</button>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Скрипт загрузки -->
+    <script>
+        // Скрываем загрузчик через 1.5 секунды
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Кнопка сохранения
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            this.innerText = 'СОХРАНЕНО ✓';
+            this.style.background = '#10b981';
+            this.style.color = '#fff';
+            setTimeout(() => {
+                this.innerText = 'СОХРАНИТЬ В АРХИВ';
+                this.style.background = '';
+                this.style.color = '';
+            }, 2000);
+        });
+    </script>
+
+    <script src="../js/simulations.js"></script>
+        <script src="../js/formulas.js"></script>
+</body>
+</html>

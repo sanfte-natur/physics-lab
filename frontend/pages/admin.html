@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab — Админ-панель</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="index.html" class="logo">PHYSICS LAB</a>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="lab.html">Каталог</a>
+            <a href="profile.html">Профиль</a>
+            <a href="admin.html" class="active">Админ-панель</a>
+        </nav>
+        <a href="profile.html" class="user-panel">
+            <span class="user-status" style="color: var(--accent-color);">[ ADMIN ]</span>
+            <span class="user-name" id="adminName">@admin</span>
+        </a>
+    </header>
+
+    <main class="admin-container">
+        
+        <div class="admin-header">
+            <h1>ADMIN<br>PANEL.</h1>
+            <div class="admin-status">[ CONTROL CENTER / v1.0 ]</div>
+        </div>
+
+        <!-- Статистика -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Пользователей</span>
+                <strong id="statUsers">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Опытов</span>
+                <strong id="statExp">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Сохраненных результатов</span>
+                <strong id="statResults">0</strong>
+            </div>
+        </section>
+
+        <!-- Таблица пользователей -->
+        <section class="admin-section">
+            <div class="admin-section-header">
+                <h2>[ ПОЛЬЗОВАТЕЛИ ]</h2>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Email</th>
+                        <th>Роль</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr><td colspan="5">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Таблица опытов -->
+        <section class="admin-section">
+            <div class="admin-section-header">
+                <h2>[ КАТАЛОГ ОПЫТОВ ]</h2>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Сложность</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="expTableBody">
+                    <tr><td colspan="5">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js/formulas.js"></script>
+    <script>
+        // 1. Проверка доступа
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const token = localStorage.getItem('token');
+
+        if (!currentUser || !token || currentUser.role !== 'admin') {
+            alert('Доступ запрещен. Вы не администратор или не авторизованы.');
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('adminName').innerText = currentUser.username;
+        }
+
+        // 2. Загрузка данных с сервера
+        async function loadAdminData() {
+            try {
+                // Получаем статистику
+                const statsRes = await fetch('http://localhost:3000/api/admin/stats', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    document.getElementById('statUsers').innerText = stats.users;
+                    document.getElementById('statExp').innerText = stats.experiments;
+                    document.getElementById('statResults').innerText = stats.results;
+                }
+
+                // Получаем пользователей
+                const usersRes = await fetch('http://localhost:3000/api/admin/users', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const users = await usersRes.json();
+                const tbody = document.getElementById('usersTableBody');
+                tbody.innerHTML = '';
+                users.forEach(user => {
+                    const roleClass = user.role === 'admin' ? 'role-badge admin' : 'role-badge';
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>#${user.id}</td>
+                            <td><strong>${user.username}</strong></td>
+                            <td>${user.email}</td>
+                            <td><span class="${roleClass}">${user.role}</span></td>
+                            <td>
+                                <button class="action-btn" onclick="deleteUser(${user.id})">Удалить</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                // Получаем опыты
+                const expRes = await fetch('http://localhost:3000/api/experiments');
+                const exps = await expRes.json();
+                const expTbody = document.getElementById('expTableBody');
+                expTbody.innerHTML = '';
+                exps.forEach(exp => {
+                    const stars = '★'.repeat(exp.difficulty) + '☆'.repeat(3 - exp.difficulty);
+                    expTbody.innerHTML += `
+                        <tr>
+                            <td>#${exp.id}</td>
+                            <td><strong>${exp.title}</strong></td>
+                            <td>${exp.category}</td>
+                            <td style="color: var(--accent-color);">${stars}</td>
+                            <td>
+                                <span style="color: #666; font-size: 11px;">[ SYS ]</span>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+            } catch (error) {
+                console.error(error);
+                alert('Ошибка при загрузке данных с сервера. Проверьте, запущен ли backend.');
+            }
+        }
+
+        // 3. Удаление пользователя
+        window.deleteUser = async function(id) {
+            if (confirm('Удалить пользователя?')) {
+                try {
+                    await fetch(`http://localhost:3000/api/admin/users/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+                    loadAdminData(); // Обновляем таблицу
+                } catch (e) {
+                    alert('Ошибка удаления');
+                }
+            }
+        };
+
+        // Запуск, если мы админ
+        if (currentUser && currentUser.role === 'admin') {
+            loadAdminData();
+        }
+    </script>
+</body>
+</html>

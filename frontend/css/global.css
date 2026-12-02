@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700&family=Special+Elite&display=swap');
+
+:root {
+    --bg-color: #f2f2f2;
+    --text-color: #111111;
+    --accent-color: #ff3300;
+    --border-color: #111111;
+    --font-serif: 'Playfair Display', serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-typewriter: 'Special Elite', cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    position: relative;
+    /* Легкая сетка */
+    background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* --- ЛЕТАЮЩИЕ ФОРМУЛЫ НА ФОНЕ --- */
+.formula-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0; /* Под контентом */
+    overflow: hidden;
+}
+
+.formula {
+    position: absolute;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.2); /* Чуть темнее для видимости */
+    white-space: nowrap;
+    animation: floatFormula 20s infinite linear;
+}
+
+/* Разные размеры и позиции */
+.f1 { top: 10%; left: 5%; font-size: 60px; animation-duration: 25s; }
+.f2 { top: 30%; left: 80%; font-size: 80px; animation-duration: 35s; animation-delay: -5s; }
+.f3 { top: 60%; left: 10%; font-size: 50px; animation-duration: 20s; animation-delay: -10s; }
+.f4 { top: 80%; left: 70%; font-size: 70px; animation-duration: 40s; animation-delay: -15s; }
+.f5 { top: 15%; left: 50%; font-size: 40px; animation-duration: 30s; animation-delay: -7s; }
+.f6 { top: 70%; left: 40%; font-size: 65px; animation-duration: 28s; animation-delay: -2s; }
+
+@keyframes floatFormula {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(15deg); opacity: 0; }
+}
+
+/* --- ШАПКА --- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo { font-family: var(--font-typewriter); font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-family: var(--font-typewriter); font-size: 14px; text-transform: uppercase; color: #555; transition: color 0.3s; letter-spacing: 1px; }
+.nav-links a:hover { color: var(--text-color); }
+.nav-links a.active { color: var(--text-color); border-bottom: 2px solid var(--accent-color); }
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    font-family: var(--font-typewriter);
+}
+.user-panel:hover { background: var(--text-color); color: var(--bg-color); }
+.user-status { color: #10b981; letter-spacing: 1px; border-right: 1px solid rgba(0,0,0,0.2); padding-right: 0.8rem; }
+.user-name { font-weight: bold; }
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--border-color);
+    font-family: var(--font-typewriter);
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-color);
+}
+.btn:hover { background: var(--text-color); color: var(--bg-color); }
+/* ... твой старый код ... */
+
+/* --- ЛЕТАЮЩИЕ ФОРМУЛЫ (ГЛОБАЛЬНО) --- */
+.formula-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0; /* Под контентом */
+    overflow: hidden;
+}
+
+.formula {
+    position: absolute;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.15); /* Прозрачные, но видимые */
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Анимация плавания */
+@keyframes floatFormula {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(50px, -100px) rotate(5deg); }
+    50% { transform: translate(-30px, -200px) rotate(-5deg); }
+    75% { transform: translate(20px, -300px) rotate(10deg); }
+    100% { transform: translate(0, -400px) rotate(0deg); }
+}
+
+/* Анимация для форм (чтобы контент был поверх) */
+main, header, footer, section {
+    position: relative;
+    z-index: 2;
+}

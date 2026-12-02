@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsLab — Reality by Design</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/index.css">
+    
+    <style>
+        .logo { font-size: 32px !important; }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo">PHYSICS LAB®</div>
+        <nav class="nav-links" id="mainNav">
+            <!-- Сюда добавятся ссылки -->
+        </nav>
+        <a href="login.html" class="btn" id="headerBtn">Войти</a>
+    </header>
+
+    <main>
+        <section class="hero-title">
+            <div class="hero-text">
+                <h1>REALITY<br>BY <span class="accent">DESIGN.</span></h1>
+                <p class="subtitle">Интерактивные симуляции физических процессов.</p>
+            </div>
+            
+            <div class="hero-graph">
+                <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="100" x2="400" y2="100" stroke="#111" stroke-width="1" opacity="0.3"/>
+                    <line x1="200" y1="0" x2="200" y2="200" stroke="#111" stroke-width="1" opacity="0.3"/>
+                    <g opacity="0.1">
+                        <line x1="0" y1="50" x2="400" y2="50" stroke="#111" />
+                        <line x1="0" y1="150" x2="400" y2="150" stroke="#111" />
+                        <line x1="100" y1="0" x2="100" y2="200" stroke="#111" />
+                        <line x1="300" y1="0" x2="300" y2="200" stroke="#111" />
+                    </g>
+                    <path class="graph-line" d="M 0 100 Q 50 0, 100 100 T 200 100 T 300 100 T 400 100" fill="none" stroke="#ff3300" stroke-width="2" />
+                    <text x="380" y="115" font-family="monospace" font-size="10" fill="#111">t</text>
+                    <text x="210" y="15" font-family="monospace" font-size="10" fill="#111">U</text>
+                </svg>
+                <div class="graph-label">[ SIGNAL ACQUIRED ]</div>
+            </div>
+        </section>
+
+        <section class="editorial-grid">
+            <div class="grid-text left">
+                <div class="hud-box">
+                    <p class="hud-title">[ CORE THREADS ]</p>
+                    <ul class="hud-list">
+                        <li>01 / PERCEPTUAL INTERFACES</li>
+                        <li>02 / SIMULATION ENGINE</li>
+                        <li>03 / DATA VISUALIZATION</li>
+                        <li>04 / MATHEMATICAL MODELS</li>
+                    </ul>
+                </div>
+                <p class="small-note">Мы создаем виртуальные лаборатории, которые позволяют моделировать физические процессы без реального оборудования.</p>
+            </div>
+
+            <div class="grid-center-image hud-container">
+                <img src="../img/physics-visual.jpg" alt="Physics Background" class="bg-img">
+                <div class="animated-wave-container">
+                    <svg class="animated-wave" viewBox="0 0 1000 200" preserveAspectRatio="none">
+                        <path d="M 0 100 Q 125 0, 250 100 T 500 100 T 750 100 T 1000 100" fill="none" stroke="rgba(255, 51, 0, 0.15)" stroke-width="2" />
+                        <path d="M 0 100 Q 125 200, 250 100 T 500 100 T 750 100 T 1000 100" fill="none" stroke="rgba(0, 0, 0, 0.05)" stroke-width="1" />
+                    </svg>
+                </div>
+                <svg class="physics-svg" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="100" y1="50" x2="500" y2="50" stroke="#111" stroke-width="2" />
+                    <g class="pendulum-1">
+                        <line x1="200" y1="50" x2="200" y2="300" stroke="#111" stroke-width="1" />
+                        <circle cx="200" cy="300" r="20" fill="none" stroke="#111" stroke-width="2" />
+                    </g>
+                    <g class="pendulum-2">
+                        <line x1="300" y1="50" x2="300" y2="350" stroke="#ff3300" stroke-width="2" stroke-dasharray="5,5" />
+                        <circle cx="300" cy="350" r="25" fill="#ff3300" />
+                    </g>
+                    <g class="pendulum-3">
+                        <line x1="400" y1="50" x2="400" y2="300" stroke="#111" stroke-width="1" />
+                        <circle cx="400" cy="300" r="20" fill="none" stroke="#111" stroke-width="2" />
+                    </g>
+                    <path d="M 150 350 Q 300 400 450 350" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="2,2" />
+                    <text x="310" y="380" font-family="monospace" font-size="12" fill="#111">T = 2π√(L/g)</text>
+                </svg>
+                <div class="hud-line line-1"></div>
+                <div class="hud-point point-1"></div>
+                <div class="hud-label label-1"><span>GRAVITY: 9.81 m/s²</span></div>
+                <div class="hud-line line-2"></div>
+                <div class="hud-point point-2"></div>
+                <div class="hud-label label-2"><span>AMPLITUDE / 15°</span></div>
+                <div class="hud-data-box top-right">
+                    <div class="data-header">PENDULUM // [01]</div>
+                    <div class="data-row">STATUS: <span class="accent">ACTIVE</span></div>
+                    <div class="data-row">MODE: <span class="accent">OSCILLATION</span></div>
+                    <div class="barcode">||||||||||||||||||||||</div>
+                </div>
+                <div class="hud-data-box bottom-right">
+                    <div class="data-header">[ EQUATION OF MOTION ]</div>
+                    <p class="mini-text">Период колебаний математического маятника зависит от длины нити и ускорения свободного падения.</p>
+                    <div class="tags">
+                        <span>[ NEWTON ]</span>
+                        <span>[ GALILEO ]</span>
+                    </div>
+                </div>
+                <div class="image-caption">
+                    <span>FIG. 01</span>
+                    <span>PENDULUM MOTION</span>
+                </div>
+            </div>
+
+            <div class="grid-data right">
+                <div class="data-box">
+                    <span>SYS.STATUS</span>
+                    <strong>ONLINE</strong>
+                </div>
+                <div class="data-box">
+                    <span>SIMULATIONS</span>
+                    <strong>6</strong>
+                </div>
+                <a href="login.html" class="btn" id="startBtn">НАЧАТЬ ОПЫТ</a>
+            </div>
+        </section>
+
+        <section class="manifesto">
+            <h2>"WE ARE JUST A GRAIN OF SAND IN THE OCEAN, BUT WE CAN MEASURE THE WAVES."</h2>
+            <div class="manifesto-text">
+                <p>Лаборатория PhysicsLab — это инструмент для тех, кто хочет понять, как устроен мир. Мы не просто показываем формулы — мы даем возможность почувствовать физику через интерактивные модели.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>© 2026 PHYSICS LAB</div>
+        <div>DESIGNED FOR THE OBSESSED</div>
+        <div>LOCAL TIME: 22:00</div>
+    </footer>
+    
+    <script src="../js/formulas.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('currentUser');
+            const startBtn = document.getElementById('startBtn');
+            const headerBtn = document.getElementById('headerBtn');
+            const nav = document.getElementById('mainNav');
+
+            if (user) {
+                const userData = JSON.parse(user);
+                
+                // Показываем навигацию
+                nav.innerHTML = `
+                    <a href="lab.html">Каталог</a>
+                    <a href="profile.html">Профиль</a>
+                `;
+                
+                // Если админ — добавляем ссылку
+                if (userData.role === 'admin') {
+                    nav.innerHTML += `<a href="admin.html" style="color: var(--accent-color);">АДМИН-ПАНЕЛЬ</a>`;
+                }
+
+                startBtn.href = 'lab.html';
+                startBtn.innerText = 'НАЧАТЬ ОПЫТ';
+                headerBtn.href = 'profile.html';
+                headerBtn.innerText = 'ПРОФИЛЬ';
+            } else {
+                startBtn.href = 'login.html';
+                startBtn.innerText = 'ВОЙТИ, ЧТОБЫ НАЧАТЬ';
+                headerBtn.href = 'login.html';
+                headerBtn.innerText = 'ВОЙТИ';
+            }
+        });
+    </script>
+</body>
+</html>
