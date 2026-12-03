@@ -12,7 +12,7 @@ app.use(cors({
     origin: true,
     credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -152,6 +152,30 @@ app.get('/api/admin/users', auth, adminOnly, async (req, res) => {
 app.delete('/api/admin/users/:id', auth, adminOnly, async (req, res) => {
     try {
         await pool.query('DELETE FROM users WHERE id = $1', [req.params.id]);
+        res.json({ success: true });
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+app.post('/api/admin/experiments', auth, adminOnly, async (req, res) => {
+    try {
+        const { title, category, description, difficulty } = req.body;
+        if (!title || !category) return res.status(400).json({ error: 'Title and category required' });
+        
+        const r = await pool.query(
+            'INSERT INTO experiments (title, category, description, difficulty) VALUES ($1, $2, $3, $4) RETURNING *',
+            [title, category, description || '', difficulty || 1]
+        );
+        res.status(201).json(r.rows[0]);
+    } catch (e) {
+        res.status(500).json({ error: e.message });
+    }
+});
+
+app.delete('/api/admin/experiments/:id', auth, adminOnly, async (req, res) => {
+    try {
+        await pool.query('DELETE FROM experiments WHERE id = $1', [req.params.id]);
         res.json({ success: true });
     } catch (e) {
         res.status(500).json({ error: e.message });
