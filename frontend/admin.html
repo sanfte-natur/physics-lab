@@ -10,17 +10,15 @@
 <body>
 
     <header class="top-bar">
-        <a href="index.html" class="logo">PHYSICS LAB</a>
+        <a href="admin.html" class="logo">PHYSICS LAB</a>
         <nav class="nav-links">
-            <a href="index.html">Главная</a>
-            <a href="lab.html">Каталог</a>
-            <a href="profile.html">Профиль</a>
-            <a href="admin.html" class="active">Админ-панель</a>
+            <a href="admin.html" class="active">АДМИН-ПАНЕЛЬ</a>
         </nav>
-        <a href="profile.html" class="user-panel">
+        <div style="display: flex; align-items: center; gap: 1rem;">
             <span class="user-status" style="color: var(--accent-color);">[ ADMIN ]</span>
             <span class="user-name" id="adminName">@admin</span>
-        </a>
+            <button class="btn" id="logoutBtn" style="padding: 0.4rem 0.8rem; font-size: 11px; border-color: #ff3300; color: #ff3300;">ВЫЙТИ</button>
+        </div>
     </header>
 
     <main class="admin-container">
@@ -30,7 +28,6 @@
             <div class="admin-status">[ CONTROL CENTER / v1.0 ]</div>
         </div>
 
-        <!-- Статистика -->
         <section class="stats-grid">
             <div class="stat-card">
                 <span>Пользователей</span>
@@ -46,7 +43,6 @@
             </div>
         </section>
 
-        <!-- Таблица пользователей -->
         <section class="admin-section">
             <div class="admin-section-header">
                 <h2>[ ПОЛЬЗОВАТЕЛИ ]</h2>
@@ -67,10 +63,10 @@
             </table>
         </section>
 
-        <!-- Таблица опытов -->
         <section class="admin-section">
             <div class="admin-section-header">
                 <h2>[ КАТАЛОГ ОПЫТОВ ]</h2>
+                <button class="btn-add" id="addExpBtn">+ ДОБАВИТЬ ОПЫТ</button>
             </div>
             <table class="admin-table">
                 <thead>
@@ -90,23 +86,49 @@
 
     </main>
 
+    <div class="modal-overlay" id="addExpModal">
+        <div class="modal-content">
+            <h2 style="font-family: var(--font-typewriter); font-size: 1.8rem; margin-bottom: 2rem; text-transform: uppercase;">Новый опыт</h2>
+            <form id="addExpForm">
+                <div class="input-group">
+                    <label>Название</label>
+                    <input type="text" id="expTitle" required placeholder="Например: Закон Гука">
+                </div>
+                <div class="input-group">
+                    <label>Категория</label>
+                    <input type="text" id="expCategory" required placeholder="Механика / Электричество / Оптика">
+                </div>
+                <div class="input-group">
+                    <label>Описание</label>
+                    <textarea id="expDesc" rows="3" required placeholder="Краткое описание..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Сложность (1-3)</label>
+                    <select id="expDiff" style="background: transparent;">
+                        <option value="1">★☆☆ (Легкий)</option>
+                        <option value="2">★★☆ (Средний)</option>
+                        <option value="3">★★★ (Сложный)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-add" style="width: 100%;">СОЗДАТЬ</button>
+            </form>
+        </div>
+    </div>
+
     <script src="../js/formulas.js"></script>
     <script>
-        // 1. Проверка доступа
         const currentUser = JSON.parse(localStorage.getItem('currentUser'));
         const token = localStorage.getItem('token');
 
         if (!currentUser || !token || currentUser.role !== 'admin') {
-            alert('Доступ запрещен. Вы не администратор или не авторизованы.');
+            alert('Доступ запрещен. Вы не администратор.');
             window.location.href = 'login.html';
         } else {
             document.getElementById('adminName').innerText = currentUser.username;
         }
 
-        // 2. Загрузка данных с сервера
         async function loadAdminData() {
             try {
-                // Получаем статистику
                 const statsRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/admin/stats', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
@@ -117,7 +139,6 @@
                     document.getElementById('statResults').innerText = stats.results;
                 }
 
-                // Получаем пользователей
                 const usersRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/admin/users', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
@@ -139,7 +160,6 @@
                     `;
                 });
 
-                // Получаем опыты
                 const expRes = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/experiments');
                 const exps = await expRes.json();
                 const expTbody = document.getElementById('expTableBody');
@@ -153,7 +173,7 @@
                             <td>${exp.category}</td>
                             <td style="color: var(--accent-color);">${stars}</td>
                             <td>
-                                <span style="color: #666; font-size: 11px;">[ SYS ]</span>
+                                <button class="action-btn" onclick="deleteExp(${exp.id})">Удалить</button>
                             </td>
                         </tr>
                     `;
@@ -161,26 +181,85 @@
 
             } catch (error) {
                 console.error(error);
-                alert('Ошибка при загрузке данных с сервера. Проверьте, запущен ли backend.');
             }
         }
 
-        // 3. Удаление пользователя
         window.deleteUser = async function(id) {
             if (confirm('Удалить пользователя?')) {
-                try {
-                    await fetch(`https://physics-lab-production-0ca095a5.up.railway.app/api/admin/users/${id}`, {
-                        method: 'DELETE',
-                        headers: { 'Authorization': 'Bearer ' + token }
-                    });
-                    loadAdminData(); // Обновляем таблицу
-                } catch (e) {
-                    alert('Ошибка удаления');
-                }
+                await fetch(`https://physics-lab-production-0ca095a5.up.railway.app/api/admin/users/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                loadAdminData();
             }
         };
 
-        // Запуск, если мы админ
+        window.deleteExp = async function(id) {
+            if (confirm('Удалить опыт?')) {
+                await fetch(`https://physics-lab-production-0ca095a5.up.railway.app/api/admin/experiments/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                loadAdminData();
+            }
+        };
+
+        const modal = document.getElementById('addExpModal');
+        const addBtn = document.getElementById('addExpBtn');
+        const form = document.getElementById('addExpForm');
+
+        addBtn.addEventListener('click', () => modal.classList.add('active'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const newExp = {
+                title: document.getElementById('expTitle').value,
+                category: document.getElementById('expCategory').value,
+                description: document.getElementById('expDesc').value,
+                difficulty: parseInt(document.getElementById('expDiff').value)
+            };
+
+            try {
+                const response = await fetch('https://physics-lab-production-0ca095a5.up.railway.app/api/admin/experiments', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify(newExp)
+                });
+
+                if (response.ok) {
+                    modal.classList.remove('active');
+                    form.reset();
+                    loadAdminData();
+                    alert('Опыт успешно добавлен!');
+                } else {
+                    const err = await response.json();
+                    alert('Ошибка: ' + err.error);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Ошибка сервера');
+            }
+        });
+
+        // Кнопка выхода
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('Выйти из аккаунта?')) {
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('token');
+                    window.location.href = 'login.html';
+                }
+            });
+        }
+
         if (currentUser && currentUser.role === 'admin') {
             loadAdminData();
         }
